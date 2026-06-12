@@ -1,0 +1,16 @@
+# Go
+server/storage/
+server/bin/
+server/*.exe
+server/main
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Env
+.env
+.env.*

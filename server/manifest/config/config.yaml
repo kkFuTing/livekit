@@ -1,0 +1,33 @@
+server:
+  address: ":8000"
+  openapiPath: "/api.json"
+  swaggerPath: "/swagger"
+  serverRoot: "resource/public"
+  clientMaxBodySize: "50MB"
+  dumpRouterMap: true
+
+logger:
+  level: "all"
+  stdout: true
+
+livekit:
+  url: "ws://127.0.0.1:7880"
+  host: "http://127.0.0.1:7880"
+  apiKey: "devkey"
+  apiSecret: "secret"
+  tokenTTL: "24h"
+
+app:
+  defaultUserId: "dev-user"
+  defaultSessionId: "default-session"
+
+llm:
+  enabled: false
+  baseUrl: "https://api.openai.com/v1"
+  apiKey: ""
+  model: "gpt-4o-mini"
+  systemPrompt: "你是一个友好、简洁的 AI 助手，用中文回答。"
+
+storage:
+  voiceDir: "storage/voice"
+  voiceUrlPrefix: "/api/files/voice"
