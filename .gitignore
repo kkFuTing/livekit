@@ -1,3 +1,14 @@
+# Flutter
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+app/build/
+app/ios/Pods/
+app/ios/.symlinks/
+app/android/.gradle/
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+
 # Go
 server/storage/
 server/bin/
