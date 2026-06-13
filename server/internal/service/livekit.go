@@ -69,6 +69,25 @@ func (s *sLiveKit) CreateToken(ctx context.Context, roomId, identity string) (st
 	return token, nil
 }
 
+func (s *sLiveKit) DispatchAgent(ctx context.Context, roomId, agentName string) error {
+	if roomId == "" {
+		return gerror.New("roomId is required")
+	}
+	if agentName == "" {
+		return gerror.New("agentName is required")
+	}
+
+	client := lksdk.NewAgentDispatchServiceClient(s.host(), s.apiKey(), s.apiSecret())
+	_, err := client.CreateDispatch(ctx, &livekit.CreateAgentDispatchRequest{
+		Room:      roomId,
+		AgentName: agentName,
+	})
+	if err != nil {
+		return gerror.Wrap(err, "failed to dispatch agent")
+	}
+	return nil
+}
+
 func (s *sLiveKit) DeleteRoom(ctx context.Context, roomId string) error {
 	if roomId == "" {
 		return gerror.New("roomId is required")

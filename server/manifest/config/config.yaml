@@ -21,11 +21,15 @@ app:
   defaultUserId: "dev-user"
   defaultSessionId: "default-session"
 
+agent:
+  enabled: true
+  agentName: "voice-assistant"
+
 llm:
-  enabled: false
-  baseUrl: "https://api.openai.com/v1"
-  apiKey: ""
-  model: "gpt-4o-mini"
+  enabled: true
+  baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  apiKey: "sk-ws-H.REHDXRE.kWhd."
+  model: "qwen-plus"
   systemPrompt: "你是一个友好、简洁的 AI 助手，用中文回答。"
 
 storage:

@@ -25,3 +25,10 @@ server/main
 # Env
 .env
 .env.*
+!.env.example
+!.env.*.example
+
+# Python Agent
+agent/.env
+agent/.venv/
+agent/__pycache__/

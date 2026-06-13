@@ -6,6 +6,7 @@ import (
 	v1 "livekit/server/api/call/v1"
 	"livekit/server/internal/consts"
 
+	"github.com/gogf/gf/v2/errors/gerror"
 	"github.com/gogf/gf/v2/frame/g"
 	"github.com/google/uuid"
 )
@@ -48,6 +49,15 @@ func (s *sCall) Token(ctx context.Context, req *v1.TokenReq) (res *v1.TokenRes, 
 	}
 
 	s.calls.set(roomId, sessionId)
+
+	if g.Cfg().MustGet(ctx, "agent.enabled", false).Bool() {
+		agentName := g.Cfg().MustGet(ctx, "agent.agentName", "voice-assistant").String()
+		if err = liveKit().DispatchAgent(ctx, roomId, agentName); err != nil {
+			g.Log().Errorf(ctx, "dispatch agent failed: room=%s agent=%s err=%+v", roomId, agentName, err)
+			return nil, gerror.Wrap(err, "failed to dispatch voice agent")
+		}
+		g.Log().Infof(ctx, "agent dispatched: room=%s agent=%s", roomId, agentName)
+	}
 
 	return &v1.TokenRes{
 		Token:     token,

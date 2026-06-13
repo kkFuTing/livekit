@@ -30,8 +30,21 @@ class AppConfig {
     const override = String.fromEnvironment('LIVEKIT_URL');
     if (override.isNotEmpty) return override;
 
-    if (Platform.isAndroid && url.contains('127.0.0.1')) {
-      return url.replaceFirst('127.0.0.1', '192.168.3.150');
+    if (!url.contains('127.0.0.1') && !url.contains('localhost')) {
+      return url;
+    }
+
+    final apiHost = Uri.tryParse(apiBaseUrl)?.host ?? '';
+    if (apiHost.isNotEmpty &&
+        apiHost != '127.0.0.1' &&
+        apiHost != 'localhost') {
+      return url
+          .replaceFirst('127.0.0.1', apiHost)
+          .replaceFirst('localhost', apiHost);
+    }
+
+    if (Platform.isAndroid) {
+      return url.replaceFirst('127.0.0.1', '10.0.2.2');
     }
     return url;
   }

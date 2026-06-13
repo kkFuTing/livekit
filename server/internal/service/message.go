@@ -28,7 +28,7 @@ type sMessage struct {
 	store *messageStore
 }
 
-var messageService = &sMessage{store: messageStore}
+var messageService = &sMessage{store: defaultMessageStore}
 
 func Message() IMessage {
 	return messageService
