@@ -13,7 +13,7 @@ type messageStore struct {
 	messages map[string][]model.Message
 }
 
-var messageStore = newMessageStore()
+var defaultMessageStore = newMessageStore()
 
 func newMessageStore() *messageStore {
 	return &messageStore{

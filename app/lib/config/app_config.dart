@@ -11,10 +11,12 @@ class AppConfig {
     const override = String.fromEnvironment('API_BASE_URL');
     if (override.isNotEmpty) return override;
 
-    if (Platform.isAndroid) {
-      return 'http://10.0.2.2:8000';
-    }
-    return 'http://127.0.0.1:8000';
+    return 'http://192.168.3.150:8000'; //真机器
+    //   if (Platform.isAndroid) {
+    //     return 'http://10.0.2.2:8000';//仅 Android 模拟器，表示宿主机 127.0.0.1
+    //   }
+    //   return 'http://127.0.0.1:8000';//仅 iOS 模拟器 / 本机
+    // }
   }
 
   static String resolveUrl(String path) {
@@ -29,7 +31,7 @@ class AppConfig {
     if (override.isNotEmpty) return override;
 
     if (Platform.isAndroid && url.contains('127.0.0.1')) {
-      return url.replaceFirst('127.0.0.1', '10.0.2.2');
+      return url.replaceFirst('127.0.0.1', '192.168.3.150');
     }
     return url;
   }

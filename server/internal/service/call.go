@@ -70,7 +70,7 @@ func (s *sCall) End(ctx context.Context, req *v1.EndReq) (res *v1.EndRes, err er
 
 	s.calls.delete(req.RoomId)
 
-	messageStore.appendMessage(sessionId, newMessage(sessionId, consts.RoleAgent, consts.TypeText,
+	defaultMessageStore.appendMessage(sessionId, newMessage(sessionId, consts.RoleAgent, consts.TypeText,
 		"语音通话已结束。", "", 0))
 
 	return &v1.EndRes{RoomId: req.RoomId}, nil

@@ -1,10 +1,19 @@
-# 1. 启动 LiveKit（项目根目录）
+# 快速启动
+
+```bash
+# 1. LiveKit（项目根目录，需先安装 Docker）
 docker compose up -d
 
-# 2. 启动 API
+# 2. API（需先安装 Go）
 cd server
 go mod tidy
 make run
+```
+
+Swagger：http://127.0.0.1:8000/swagger/
+
+**换电脑部署、IP 配置、真机调试** 详见 [部署与启动说明.md](./部署与启动说明.md)
+
 
 
 是的，已按 GoFrame 规范实现，并遵循你项目里的 goframe SKILL：
